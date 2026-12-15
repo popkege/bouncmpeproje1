@@ -1,3 +1,10 @@
+
+
+
+
+
+
+#ilk eklediğim yerler 1-3 bunun üstüne gelcek
 DAYS = {
     "Mon": 0,
     "Tue": 1,
@@ -41,6 +48,9 @@ def parse_hours(raw_hours):
         })
     return result
 
+#2. eklediğim
+
+
 def has_conflict(slot1, slot2):
     if slot1["day"] != slot2["day"]:
         return False
@@ -75,6 +85,9 @@ def check_rules_for_add(student, target_sec, enrolled_secs, catalog):
         return "CREDIT_LIMIT"
 
     return None
+
+#bundan sonrasına ekle
+
 
 
 
