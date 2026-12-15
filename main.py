@@ -1,1 +1,1 @@
-print("Merhaba Kege")
+print("Merhaba sa Kege")
