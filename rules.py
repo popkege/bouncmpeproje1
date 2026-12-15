@@ -48,6 +48,9 @@ def parse_hours(raw_hours):
         })
     return result
 
+#2. eklediğim
+
+
 def has_conflict(slot1, slot2):
     if slot1["day"] != slot2["day"]:
         return False
