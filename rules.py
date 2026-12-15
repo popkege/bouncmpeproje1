@@ -1,3 +1,10 @@
+
+
+
+
+
+
+#ilk eklediğim yerler 1-3 bunun üstüne gelcek
 DAYS = {
     "Mon": 0,
     "Tue": 1,
