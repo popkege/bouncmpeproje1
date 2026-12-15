@@ -76,11 +76,5 @@ def check_rules_for_add(student, target_sec, enrolled_secs, catalog):
 
     return None
 
-kqmfjwamf janü
-awlfk öawkmf ökf mawkm
-
-
-flaöwfk
-
 
 
