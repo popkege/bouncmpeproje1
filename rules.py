@@ -40,3 +40,38 @@ def parse_hours(raw_hours):
             "end": to_min(end_s),
         })
     return result
+
+def has_conflict(slot1, slot2):
+    if slot1["day"] != slot2["day"]:
+        return False
+    if slot1["start"] < slot2["end"] and slot2["start"] < slot1["end"]:
+        return True
+    return False
+
+
+def check_rules_for_add(student, target_sec, enrolled_secs, catalog):
+    for sec_id in enrolled_secs:
+        if catalog[sec_id]["course"] == target_sec["course"]:
+            return "SAME_COURSE"
+
+    if target_sec["course"] in student["completed"]:
+        return "COMPLETED"
+
+    for req in target_sec["prereqs"]:
+        if req not in student["completed"]:
+            return "PREREQ"
+
+    for s1 in target_sec["hours"]:
+        for sec_id in enrolled_secs:
+            for s2 in catalog[sec_id]["hours"]:
+                if has_conflict(s1, s2):
+                    return "CONFLICT"
+
+    total_credits = 0
+    for sec_id in enrolled_secs:
+        total_credits += catalog[sec_id]["credits"]
+
+    if total_credits + target_sec["credits"] > student["max_credits"]:
+        return "CREDIT_LIMIT"
+
+    return None
