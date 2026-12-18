@@ -13,13 +13,12 @@ for line in f:
     line = line.strip()
     if line == "":
         continue
-    parts = line.split()
-    if parts[0] == "ADD":
-        print("Ekleme isteği:", parts[1], "->", parts[2])
-    elif parts[0] == "DROP":
-        print("Bırakma isteği:", parts[1], "->", parts[2])
-    elif parts[0] == "SCHEDULE":
-        print("Program istendi:", parts[1])
-    elif parts[0] == "ROSTER":
-        print("Liste istendi:", parts[1])
+    parts = line.split(";")
+    catalog[parts[0]] = {
+        "course": parts[0].split(".")[0],
+        "credits": int(parts[1]),
+        "quota": int(parts[2]),
+        "hours": rules.parse_hours(parts[3]),
+        "prereqs": rules.split_items(parts[4]),
+    }
 f.close()
