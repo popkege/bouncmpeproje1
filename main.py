@@ -6,7 +6,9 @@ catalog_file = sys.argv[1]
 students_file = sys.argv[2]
 commands_file = sys.argv[3]
 
-f = open(commands_file)
+catalog = {}
+f = open(commands_file, encoding='utf-8')
+
 for line in f:
     parts = line.split()
     if parts[0] == "ADD":
