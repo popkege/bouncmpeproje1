@@ -7,7 +7,7 @@ students_file = sys.argv[2]
 commands_file = sys.argv[3]
 
 catalog = {}
-f = open(commands_file, encoding='utf-8')
+f = open(catalog_file, encoding='utf-8')
 
 for line in f:
     line = line.strip()
