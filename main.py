@@ -22,3 +22,17 @@ for line in f:
         "prereqs": rules.split_items(parts[4]),
     }
 f.close()
+
+students = {}
+f = open(students_file, encoding='utf-8')
+for line in f:
+    line = line.strip()
+    if line == "":
+        continue
+    parts = line.split(";")
+    sid = parts[0]
+    students[sid] = {
+        "completed": rules.split_items(parts[1]),
+        "max_credits": int(parts[2]),
+    }
+f.close()
