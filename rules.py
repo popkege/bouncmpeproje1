@@ -1,7 +1,36 @@
+def load_catalog(path):
+    catalog = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split(";")
+            sec_id = parts[0]
+            catalog[sec_id] = {
+                "course": sec_id.split(".")[0],
+                "credits": int(parts[1]),
+                "quota": int(parts[2]),
+                "hours": parse_hours(parts[3]),
+                "prereqs": split_items(parts[4]),
+            }
+    return catalog
 
 
-
-
+def load_students(path):
+    students = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split(";")
+            sid = parts[0]
+            students[sid] = {
+                "completed": split_items(parts[1]),
+                "max_credits": int(parts[2]),
+            }
+    return students
 
 
 #ilk eklediğim yerler 1-3 bunun üstüne gelcek
