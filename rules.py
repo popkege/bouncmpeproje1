@@ -114,9 +114,3 @@ def check_rules_for_add(student, target_sec, enrolled_secs, catalog):
         return "CREDIT_LIMIT"
 
     return None
-
-#bundan sonrasına ekle
-
-
-
-
