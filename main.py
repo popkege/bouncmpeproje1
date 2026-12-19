@@ -36,3 +36,26 @@ for line in f:
         "max_credits": int(parts[2]),
     }
 f.close()
+# 2. part
+
+enrolled = {}
+for sid in students:
+    enrolled[sid] = []
+
+roster = {}
+for sec in catalog:
+    roster[sec] = []
+
+f = open(commands_file, encoding='utf-8')
+for line in f:
+    parts = line.split()
+    if parts[0] == "ROSTER":
+        sec = parts[1]
+        if sec not in catalog:
+            print("REJECT UNKNOWN_SECTION")
+        else:
+            print(str(len(roster[sec])) + "/" + str(catalog[sec]["quota"]) + " enrolled")
+            for sid in roster[sec]:
+                print("  " + sid)
+f.close()
+#3.part bundan sonra
