@@ -57,5 +57,26 @@ for line in f:
             print(str(len(roster[sec])) + "/" + str(catalog[sec]["quota"]) + " enrolled")
             for sid in roster[sec]:
                 print("  " + sid)
-f.close()
 #3.part bundan sonra
+    elif parts[0] == "ADD":
+        sid = parts[1]
+        sec = parts[2]
+        if sid not in students:
+            print("REJECT UNKNOWN_STUDENT")
+        elif sec not in catalog:
+            print("REJECT UNKNOWN_SECTION")
+        elif sec in enrolled[sid]:
+            print("REJECT ALREADY_ENROLLED")
+        else:
+            reason = rules.check_rules_for_add(students[sid], catalog[sec], enrolled[sid], catalog)
+            if reason != None:
+                print("REJECT " + reason)
+            elif len(roster[sec]) >= catalog[sec]["quota"]:
+                print("REJECT FULL")
+            else:
+                enrolled[sid].append(sec)
+                roster[sec].append(sid)
+                print("OK")
+f.close()
+#4.part
+
