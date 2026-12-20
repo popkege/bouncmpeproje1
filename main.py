@@ -91,6 +91,23 @@ for line in f:
             enrolled[sid].remove(sec)
             roster[sec].remove(sid)
             print("OK")
+#son part
+    elif parts[0] == "SCHEDULE":
+        sid = parts[1]
+        if sid not in students:
+            print("REJECT UNKNOWN_STUDENT")
+        else:
+            total_credits = 0
+            lines = []
+            for sec in enrolled[sid]:
+                total_credits += catalog[sec]["credits"]
+                for slot in catalog[sec]["hours"]:
+                    text = slot["day"] + " " + slot["start_str"] + "-" + slot["end_str"] + " " + sec
+                    lines.append([rules.DAYS[slot["day"]], slot["start"], text])
+            lines.sort()
+            print(str(len(enrolled[sid])) + " sections, " + str(total_credits) + " credits")
+            for item in lines:
+                print("  " + item[2])
 
 f.close()
 
