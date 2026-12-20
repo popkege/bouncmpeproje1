@@ -77,6 +77,21 @@ for line in f:
                 enrolled[sid].append(sec)
                 roster[sec].append(sid)
                 print("OK")
-f.close()
 #4.part
+    elif parts[0] == "DROP":
+        sid = parts[1]
+        sec = parts[2]
+        if sid not in students:
+            print("REJECT UNKNOWN_STUDENT")
+        elif sec not in catalog:
+            print("REJECT UNKNOWN_SECTION")
+        elif sec not in enrolled[sid]:
+            print("REJECT NOT_ENROLLED")
+        else:
+            enrolled[sid].remove(sec)
+            roster[sec].remove(sid)
+            print("OK")
+
+f.close()
+
 
